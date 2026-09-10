@@ -1,0 +1,50 @@
+.doctor-highlight{
+
+display:flex;
+align-items:center;
+gap:60px;
+padding:100px 8%;
+
+}
+
+.doctor-highlight img{
+
+width:380px;
+border-radius:20px;
+
+}
+
+.doctor-highlight div{
+
+flex:1;
+
+}
+
+.doctor-highlight h2{
+
+color:#0F4C81;
+margin:20px 0;
+
+}
+
+.doctor-highlight p{
+
+line-height:1.8;
+
+}
+
+@media(max-width:768px){
+
+.doctor-highlight{
+
+flex-direction:column;
+
+}
+
+.doctor-highlight img{
+
+width:100%;
+
+}
+
+}
