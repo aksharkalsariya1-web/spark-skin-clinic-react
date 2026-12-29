@@ -305,9 +305,21 @@
   transition: all 0.2s ease;
 }
 
-.consult-day-tile:hover {
+.consult-day-tile:hover:not(:disabled) {
   border-color: var(--primary);
   background: var(--section-alt);
+}
+
+.consult-day-tile.closed {
+  opacity: 0.48;
+  cursor: not-allowed;
+  background: #f1f5f9;
+  border-color: #e2e8f0;
+}
+
+.consult-day-tile.closed .day-month {
+  color: #dc2626;
+  font-weight: 700;
 }
 
 .consult-day-tile .day-short {

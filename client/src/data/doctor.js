@@ -12,8 +12,8 @@ const doctor = {
     phone: "+91 98798 75868",
     altPhone: "+91 98798 75868",
     email: "info@sparkskinclinic.com",
-    hoursWeekdays: "10:00 AM – 7:30 PM",
-    hoursSunday: "closed",
+    hoursWeekdays: "Mon, Tue, Thu–Sat: 10:00 AM – 7:30 PM",
+    hoursSunday: "Closed",
     description:
         "Providing personalized dermatology treatments with advanced technology and patient-first care.",
     bio: "Dr. Jitesh Kaklotar is a trusted dermatologist in Kamrej, Surat with over 11 years of clinical experience treating acne, pigmentation, hair loss, allergies, and complex dermatological conditions.",

@@ -38,14 +38,14 @@ function buildNextSevenDays() {
             month: "long",
             year: "numeric"
         });
-        const isSunday = d.getDay() === 0;
+        const isClosed = d.getDay() === 0 || d.getDay() === 3;
         days.push({
             iso,
             dayShort,
             dateNum,
             monthShort,
             fullLabel,
-            slotsCount: isSunday ? 4 : i === 0 ? 6 : 16
+            isClosed
         });
     }
     return days;
@@ -58,7 +58,7 @@ function ConsultationModal({ isOpen, onClose, initialTreatment = "" }) {
 
     const [patientUser, setPatientUser] = useState(null);
     const [visitType, setVisitType] = useState("first");
-    const [selectedDay, setSelectedDay] = useState(days[0]);
+    const [selectedDay, setSelectedDay] = useState(days.find((d) => !d.isClosed) || days[0]);
     const [selectedSlot] = useState(TIME_SLOTS[0]);
     const [category, setCategory] = useState("Dermatology");
     const [concern, setConcern] = useState(initialTreatment || "");
@@ -371,7 +371,7 @@ function ConsultationModal({ isOpen, onClose, initialTreatment = "" }) {
                         <div className="consult-slot-header">
                             <div>
                                 <span className="consult-label">PREFERRED DATE</span>
-                                <p className="consult-slot-sub">Choose your preferred consultation date</p>
+                                <p className="consult-slot-sub">Open Mon, Tue, Thu–Sat (10:00 AM – 7:30 PM) · Wed &amp; Sun Closed</p>
                             </div>
                             <span className="consult-date-badge">
                                 <FaCalendarAlt /> {selectedDay.iso}
@@ -385,12 +385,13 @@ function ConsultationModal({ isOpen, onClose, initialTreatment = "" }) {
                                     <button
                                         key={day.iso}
                                         type="button"
-                                        className={`consult-day-tile ${active ? "active" : ""}`}
-                                        onClick={() => setSelectedDay(day)}
+                                        className={`consult-day-tile ${active ? "active" : ""} ${day.isClosed ? "closed" : ""}`}
+                                        disabled={day.isClosed}
+                                        onClick={() => !day.isClosed && setSelectedDay(day)}
                                     >
                                         <span className="day-short">{day.dayShort}</span>
                                         <strong className="day-num">{day.dateNum}</strong>
-                                        <span className="day-month">{day.monthShort}</span>
+                                        <span className="day-month">{day.isClosed ? "Closed" : day.monthShort}</span>
                                     </button>
                                 );
                             })}

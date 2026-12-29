@@ -102,11 +102,11 @@ function Hero() {
                                 <FaClock /> OPENING HOURS
                             </div>
                             <div className="hours-card-row">
-                                <span>Monday – Saturday</span>
+                                <span>Open Days</span>
                                 <strong>{doctor.hoursWeekdays}</strong>
                             </div>
                             <div className="hours-card-row">
-                                <span>Sunday</span>
+                                <span>Wed &amp; Sunday</span>
                                 <strong>{doctor.hoursSunday}</strong>
                             </div>
                         </div>

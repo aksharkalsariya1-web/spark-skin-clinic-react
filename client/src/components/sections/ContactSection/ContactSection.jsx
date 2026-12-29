@@ -53,9 +53,9 @@ function ContactSection() {
                     <div className="contact-card">
                         <h3><FaClock /> Working Hours</h3>
                         <p>
-                            Mon - Sat: {doctor.hoursWeekdays}
+                            {doctor.hoursWeekdays}
                             <br />
-                            Sunday: {doctor.hoursSunday}
+                            Wednesday &amp; Sunday: {doctor.hoursSunday}
                         </p>
                     </div>
                 </div>

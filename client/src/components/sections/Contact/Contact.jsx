@@ -41,11 +41,11 @@ function Contact() {
 
                         <div className="booking-hours-rows">
                             <div className="booking-hour-line">
-                                <span>Monday – Saturday</span>
+                                <span>Open Days</span>
                                 <strong>{doctor.hoursWeekdays}</strong>
                             </div>
                             <div className="booking-hour-line">
-                                <span>Sunday</span>
+                                <span>Wed &amp; Sunday</span>
                                 <strong>{doctor.hoursSunday}</strong>
                             </div>
                             <div className="booking-hour-line">
@@ -91,7 +91,7 @@ function Contact() {
                                 <FaClock className="booking-contact-icon" />
                                 <div>
                                     <small>Clinic Timings</small>
-                                    <span>Mon – Sat: {doctor.hoursWeekdays}</span>
+                                    <span>{doctor.hoursWeekdays} (Wed &amp; Sun Closed)</span>
                                 </div>
                             </div>
 
