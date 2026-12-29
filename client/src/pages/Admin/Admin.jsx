@@ -5,7 +5,6 @@ import {
     FaCalendarCheck,
     FaHourglassHalf,
     FaCheckCircle,
-    FaEnvelopeOpenText,
     FaTrashAlt,
     FaSignOutAlt,
     FaSearch,
@@ -47,7 +46,7 @@ function Admin() {
     const [resetData, setResetData] = useState({ email: "", newPassword: "", confirmPassword: "" });
 
     const [appointments, setAppointments] = useState([]);
-    const [messages, setMessages] = useState([]);
+    const [, setMessages] = useState([]);
     const [treatments, setTreatments] = useState([]);
     const [galleryItems, setGalleryItems] = useState([]);
     const [patients, setPatients] = useState([]);
@@ -301,18 +300,6 @@ function Admin() {
         } catch (err) { console.error(err); }
     };
 
-    const handleDeleteMessage = async (id) => {
-        if (!window.confirm("Delete this inquiry?")) return;
-        try {
-            const res = await fetch(`http://localhost:5000/api/messages/${id}`, { method: "DELETE" });
-            const data = await res.json();
-            if (data.success) {
-                setMessages((prev) => prev.filter((msg) => msg._id !== id));
-                showToast("Message deleted");
-            }
-        } catch (err) { console.error(err); }
-    };
-
     // ---- Treatment Handlers ----
     const handleTreatmentSubmit = async (e) => {
         e.preventDefault();
@@ -505,7 +492,6 @@ function Admin() {
     const completedCount = appointments.filter((a) => a.status === "Completed").length;
     const blockedPatientsCount = patients.filter((p) => p.isBlocked).length;
     const pendingStaffCount = staffList.filter((s) => !s.isApproved).length;
-    const activeStaffCount = staffList.filter((s) => s.isApproved).length;
 
     const filteredAppointments = appointments.filter((app) => {
         const q = searchQuery.toLowerCase();

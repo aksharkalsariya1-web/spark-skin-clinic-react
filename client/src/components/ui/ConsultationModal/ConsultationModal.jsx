@@ -3,18 +3,16 @@ import { useNavigate } from "react-router-dom";
 import {
     FaTimes,
     FaUser,
-    FaPhoneAlt,
     FaEnvelope,
     FaCalendarAlt,
     FaCloudUploadAlt,
     FaCheckCircle,
     FaLock,
     FaWhatsapp,
-    FaArrowRight,
     FaShieldAlt
 } from "react-icons/fa";
 import doctor from "../../../data/doctor";
-import treatments, { TREATMENT_CATEGORIES } from "../../../data/treatments";
+import treatments from "../../../data/treatments";
 import "./ConsultationModal.css";
 
 const TIME_SLOTS = [
@@ -61,7 +59,7 @@ function ConsultationModal({ isOpen, onClose, initialTreatment = "" }) {
     const [patientUser, setPatientUser] = useState(null);
     const [visitType, setVisitType] = useState("first");
     const [selectedDay, setSelectedDay] = useState(days[0]);
-    const [selectedSlot, setSelectedSlot] = useState(TIME_SLOTS[0]);
+    const [selectedSlot] = useState(TIME_SLOTS[0]);
     const [category, setCategory] = useState("Dermatology");
     const [concern, setConcern] = useState(initialTreatment || "");
     const [phone, setPhone] = useState("");
@@ -69,7 +67,7 @@ function ConsultationModal({ isOpen, onClose, initialTreatment = "" }) {
     const [email, setEmail] = useState("");
     const [notes, setNotes] = useState("");
     const [photos, setPhotos] = useState([]);
-    const [submitting, setSubmitting] = useState(false);
+    const [, setSubmitting] = useState(false);
     const [feedback, setFeedback] = useState({ type: "", text: "", refId: "" });
 
     useEffect(() => {
