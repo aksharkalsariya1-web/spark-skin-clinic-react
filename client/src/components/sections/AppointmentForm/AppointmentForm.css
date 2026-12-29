@@ -1,62 +1,67 @@
-.appointment-page{
-    padding:150px 10%;
-    
+.appointment-page {
+  padding: 90px 6%;
 }
 
-.appointment-header{
-    text-align:center;
-    max-width:700px;
-    margin:auto;
-    margin-bottom:50px;
+.appointment-header {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 42px;
 }
 
-.appointment-header h1{
-    color:#0F4C81;
-    font-size:48px;
-    margin:20px 0;
+.appointment-header h1 {
+  color: var(--primary);
+  font-size: 42px;
+  margin: 16px 0;
 }
 
-.appointment-form{
-    max-width:700px;
-    margin:auto;
-    display:flex;
-    flex-direction:column;
-    gap:20px;
-    
+.appointment-form {
+  max-width: 700px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
 
 .appointment-form input,
 .appointment-form textarea,
-.appointment-form select{
-    padding:18px;
-    border:1px solid #ddd;
-    border-radius:10px;
-    font-size:16px;
+.appointment-form select {
+  padding: 15px 16px;
+  border: 1px solid var(--border-gray);
+  border-radius: 12px;
+  font-family: var(--font-primary);
+  font-size: 15px;
+  background: #ffffff;
 }
 
 .appointment-form input:focus,
 .appointment-form textarea:focus,
-.appointment-form select:focus{
-    outline:none;
-    border-color:#0F4C81;
+.appointment-form select:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.12);
 }
 
-.appointment-form button{
-    background-color:#0F4C81;
-    color:white;
-    padding:18px;
-    border:none;
-    border-radius:10px;
-    font-size:16px;
-    cursor:pointer;
+.appointment-form button[type="submit"] {
+  background-color: var(--primary);
+  color: #ffffff;
+  padding: 16px;
+  border: none;
+  border-radius: 50px;
+  font-family: var(--font-primary);
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--shadow-cta);
+  transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
-@media(max-width:768px){
-
-.appointment-header h1{
-
-font-size:36px;
-
+.appointment-form button[type="submit"]:hover {
+  background-color: var(--primary-hover);
+  transform: translateY(-2px);
 }
 
+@media (max-width: 768px) {
+  .appointment-header h1 {
+    font-size: 32px;
+  }
 }

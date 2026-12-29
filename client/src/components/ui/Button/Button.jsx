@@ -1,12 +1,14 @@
 import "./Button.css";
 
-function Button({ text, variant, onClick }) {
+function Button({ text, variant = "primary", onClick, type = "button", icon }) {
     return (
         <button
-            className={`btn ${variant}`}
+            type={type}
+            className={`btn btn-${variant}`}
             onClick={onClick}
         >
-            {text}
+            {icon && <span className="btn-icon">{icon}</span>}
+            <span>{text}</span>
         </button>
     );
 }

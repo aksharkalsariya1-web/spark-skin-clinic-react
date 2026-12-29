@@ -1,9 +1,9 @@
 .captcha-box {
     background: #F8FAFC;
     border: 1.5px solid #CBD5E1;
-    border-radius: 10px;
+    border-radius: 12px;
     padding: 14px 16px;
-    margin: 14px 0;
+    margin: 10px 0;
     transition: border-color 0.3s;
 }
 
@@ -34,7 +34,7 @@
     letter-spacing: 1px;
     background: #DBEAFE;
     padding: 3px 12px;
-    border-radius: 6px;
+    border-radius: 8px;
 }
 
 .captcha-input-row {
@@ -85,7 +85,7 @@
 }
 
 .captcha-refresh:hover {
-    background: #CBD5E1;
+    background: #E2E8F0;
     color: #0F4C81;
 }
 

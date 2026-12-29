@@ -1,75 +1,266 @@
-.featured-treatments{
-    padding:100px 8%;
-    background:#ffffff;
+.concerns-carousel-section {
+  padding: 84px 4%;
+  background: var(--white);
 }
 
-.featured-treatments h2{
-    text-align:center;
-    font-size:42px;
-    color:#0F4C81;
-    margin-bottom:20px;
+.concerns-container {
+  max-width: 1220px;
+  margin: 0 auto;
+  text-align: center;
 }
 
-.featured-treatments .section-description{
-    max-width:700px;
-    margin:0 auto 60px;
-    text-align:center;
-    color:#555;
-    line-height:1.8;
-    font-size:18px;
+.concerns-heading {
+  font-size: clamp(1.9rem, 3vw, 2.5rem);
+  font-weight: 800;
+  color: var(--text-dark);
+  margin-bottom: 24px;
 }
 
-.treatments-grid{
-    display:grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap:30px;
+/* Category Tabs */
+.concerns-tabs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 22px;
 }
 
-.treatment-card{
-    background:#fff;
-    padding:35px;
-    border-radius:20px;
-    box-shadow:0 10px 30px rgba(0,0,0,.08);
-    transition:.3s ease;
+.concern-tab-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 24px;
+  border-radius: 12px;
+  border: 1px solid var(--tab-border);
+  background: var(--treatment-bg);
+  color: var(--text-dark);
+  font-family: var(--font-primary);
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease,
+    box-shadow 0.25s ease;
 }
 
-.treatment-card:hover{
-    transform:translateY(-10px);
-    box-shadow:0 20px 45px rgba(0,0,0,.12);
+.tab-count-badge {
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 9999px;
+  background: rgba(15, 76, 129, 0.1);
+  color: var(--primary);
 }
 
-.treatment-icon{
-    font-size:42px;
-    margin-bottom:20px;
+.concern-tab-pill.active .tab-count-badge {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
 }
 
-.treatment-card h3{
-    color:#0F4C81;
-    margin-bottom:15px;
+.concern-tab-pill:hover {
+  background: var(--tab-hover-bg, #dbeafe);
+  transform: translateY(-2px);
 }
 
-.treatment-card p{
-    color:#555;
-    line-height:1.7;
-    margin-bottom:20px;
+.concern-tab-pill.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+  box-shadow: 0 8px 24px rgba(15, 76, 129, 0.25);
 }
 
-.treatment-card span{
-    display:inline-block;
-    background:#EAF6FF;
-    color:#0F4C81;
-    padding:8px 14px;
-    border-radius:30px;
-    font-weight:600;
+.concerns-intro {
+  max-width: 760px;
+  margin: 0 auto 42px;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--text-muted);
 }
 
-.learn-more{
-    margin-top:25px;
-    color:#0F4C81;
-    font-weight:600;
-    cursor:pointer;
+/* Native Scroll-Snap Carousel Track */
+.concerns-track {
+  display: flex;
+  gap: 24px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  padding: 12px 6px 18px;
+  scrollbar-width: none;
+  justify-content: safe center;
 }
 
-.learn-more:hover{
-    text-decoration:underline;
+.concerns-track::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .concerns-track {
+    scroll-behavior: smooth;
+  }
+}
+
+.concern-slide {
+  flex: 0 0 212px;
+  scroll-snap-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: none;
+  border: none;
+  padding: 8px;
+  cursor: pointer;
+  text-align: center;
+  font-family: var(--font-primary);
+  touch-action: manipulation;
+  transition: transform 0.25s ease;
+}
+
+.concern-slide:hover {
+  transform: translateY(-6px);
+}
+
+.concern-slide:focus-visible {
+  outline: 3px solid rgba(15, 76, 129, 0.35);
+  border-radius: 20px;
+}
+
+.concern-circle-stage {
+  position: relative;
+  width: 186px;
+  height: 186px;
+  margin-bottom: 24px;
+}
+
+.concern-circle-bg {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--treatment-bg);
+  border: 2px solid rgba(15, 76, 129, 0.1);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12px 30px rgba(15, 76, 129, 0.08);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.concern-slide:hover .concern-circle-bg {
+  border-color: var(--secondary-accent);
+  box-shadow: 0 16px 38px rgba(15, 76, 129, 0.16);
+}
+
+.concern-circle-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.concern-slide:hover .concern-circle-bg img {
+  transform: scale(1.06);
+}
+
+.concern-fallback-icon {
+  font-size: 46px;
+  color: var(--primary);
+}
+
+.concern-arrow-badge {
+  position: absolute;
+  left: 50%;
+  bottom: -14px;
+  transform: translateX(-50%);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: #60a5fa;
+  color: #ffffff;
+  border: 3px solid #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 16px rgba(15, 76, 129, 0.22);
+  transition: background-color 0.25s ease, transform 0.25s ease;
+}
+
+.concern-slide:hover .concern-arrow-badge {
+  background: var(--primary);
+  transform: translateX(-50%) scale(1.08);
+}
+
+.concern-slide-title {
+  font-size: 16.5px;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 4px;
+}
+
+.concern-slide-meta {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.concern-book-cue {
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--secondary-accent);
+  opacity: 0;
+  transform: translateY(3px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.concern-slide:hover .concern-book-cue {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Prev / Next Circular Buttons */
+.concerns-nav-controls {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.concern-nav-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--secondary-mauve);
+  background: #ffffff;
+  color: var(--primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.concern-nav-btn:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+  transform: scale(1.06);
+}
+
+@media (max-width: 768px) {
+  .concerns-carousel-section {
+    padding: 64px 4%;
+  }
+
+  .concerns-track {
+    justify-content: flex-start;
+  }
+
+  .concern-slide {
+    flex: 0 0 185px;
+  }
+
+  .concern-circle-stage {
+    width: 164px;
+    height: 164px;
+  }
 }

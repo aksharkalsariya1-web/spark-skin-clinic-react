@@ -1,0 +1,82 @@
+.gallery-lightbox {
+  margin: auto;
+  width: min(820px, calc(100vw - 28px));
+  max-height: calc(100dvh - 36px);
+  border: none;
+  border-radius: 22px;
+  padding: 0;
+  background: #ffffff;
+  box-shadow: 0 28px 80px rgba(11, 37, 69, 0.38);
+  overflow: hidden;
+}
+
+.lightbox-frame {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.lightbox-frame img {
+  width: 100%;
+  max-height: 68dvh;
+  object-fit: cover;
+  display: block;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(15, 76, 129, 0.85);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.lightbox-close:hover {
+  background: var(--primary-dark);
+  transform: scale(1.08);
+}
+
+.lightbox-caption {
+  padding: 20px 26px;
+  background: #ffffff;
+  text-align: left;
+}
+
+.lightbox-caption-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.lightbox-caption-top h1 {
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.lightbox-badge {
+  background: var(--treatment-bg);
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 9999px;
+}
+
+.lightbox-caption p {
+  font-size: 14.5px;
+  color: var(--text-sub);
+  display: flex;
+  align-items: center;
+}

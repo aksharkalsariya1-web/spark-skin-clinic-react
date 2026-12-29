@@ -1,69 +1,124 @@
 import "./Contact.css";
-import Button from "../../ui/Button/Button";
+import {
+    FaHeadset,
+    FaPhoneAlt,
+    FaEnvelope,
+    FaWhatsapp,
+    FaMapMarkerAlt,
+    FaClock
+} from "react-icons/fa";
+import doctor from "../../../data/doctor";
+import FadeIn from "../../ui/FadeIn/FadeIn";
 
 function Contact() {
-
-    const contact = {
-        phone: "+91 98765 43210",
-        email: "info@sparkskinclinic.com",
-        address: "Kamrej, Surat, Gujarat",
-        hours: "Mon - Sat | 10:00 AM - 7:00 PM"
-    };
-
     return (
-        <section id="contact" className="contact">
+        <FadeIn>
+            <section id="contact" className="booking-split-section">
+                <div className="booking-split-card">
+                    {/* Left Sapphire Info Column */}
+                    <div className="booking-left-col">
+                        <span className="booking-eyebrow">BOOKING &amp; SUPPORT</span>
 
-            <h2>Contact Us</h2>
+                        <h2 className="booking-title">
+                            Book Your Skin <br />
+                            Consultation
+                        </h2>
 
-            <p className="contact-description">
-                Have questions or want to book an appointment?
-                We'd love to hear from you.
-            </p>
+                        <p className="booking-subtitle">
+                            Reach out directly to our clinic team at {doctor.clinic} via phone,
+                            WhatsApp, or email to schedule your in-clinic or online evaluation.
+                        </p>
 
-            <div className="contact-container">
+                        <div className="booking-support-row">
+                            <span className="booking-headset-circle" aria-hidden="true">
+                                <FaHeadset size={20} />
+                            </span>
+                            <div>
+                                <small>Direct Phone Support</small>
+                                <strong>{doctor.phone}</strong>
+                            </div>
+                        </div>
 
-                <div className="contact-card">
-
-                    <div className="contact-item">
-                        <h3>📞 Phone</h3>
-                        <p>{contact.phone}</p>
+                        <div className="booking-hours-rows">
+                            <div className="booking-hour-line">
+                                <span>Monday – Saturday</span>
+                                <strong>{doctor.hoursWeekdays}</strong>
+                            </div>
+                            <div className="booking-hour-line">
+                                <span>Sunday</span>
+                                <strong>{doctor.hoursSunday}</strong>
+                            </div>
+                            <div className="booking-hour-line">
+                                <span>
+                                    <FaMapMarkerAlt style={{ marginRight: "6px" }} />
+                                    Clinic
+                                </span>
+                                <strong>Kamrej, Surat</strong>
+                            </div>
+                        </div>
                     </div>
 
-                    <div className="contact-item">
-                        <h3>📧 Email</h3>
-                        <p>{contact.email}</p>
+                    {/* Right Elevated General Contact Details Card */}
+                    <div className="booking-right-col">
+                        <div className="booking-form-card">
+                            <h3>Contact Spark Skin Clinic</h3>
+
+                            <div className="booking-contact-item">
+                                <FaPhoneAlt className="booking-contact-icon" />
+                                <div>
+                                    <small>Phone Number</small>
+                                    <a href="tel:+919879875868">{doctor.phone}</a>
+                                </div>
+                            </div>
+
+                            <div className="booking-contact-item">
+                                <FaEnvelope className="booking-contact-icon" />
+                                <div>
+                                    <small>Email Address</small>
+                                    <a href={`mailto:${doctor.email}`}>{doctor.email}</a>
+                                </div>
+                            </div>
+
+                            <div className="booking-contact-item">
+                                <FaMapMarkerAlt className="booking-contact-icon" />
+                                <div>
+                                    <small>Clinic Address</small>
+                                    <span>{doctor.address}</span>
+                                </div>
+                            </div>
+
+                            <div className="booking-contact-item">
+                                <FaClock className="booking-contact-icon" />
+                                <div>
+                                    <small>Clinic Timings</small>
+                                    <span>Mon – Sat: {doctor.hoursWeekdays}</span>
+                                </div>
+                            </div>
+
+                            <a
+                                href="tel:+919879875868"
+                                className="btn-plum-pill booking-submit-btn"
+                            >
+                                <FaPhoneAlt size={15} /> Call Now: {doctor.phone}
+                            </a>
+
+                            <div className="booking-or-divider">
+                                <span>OR WHATSAPP US DIRECTLY</span>
+                            </div>
+
+                            <a
+                                href="https://wa.me/919879875868"
+                                target="_blank"
+                                rel="noreferrer"
+                                className="btn-whatsapp-pill booking-wa-btn"
+                            >
+                                <FaWhatsapp size={18} /> Chat on WhatsApp
+                            </a>
+                        </div>
                     </div>
-
-                    <div className="contact-item">
-                        <h3>📍 Address</h3>
-                        <p>{contact.address}</p>
-                    </div>
-
-                    <div className="contact-item">
-                        <h3>🕒 Clinic Hours</h3>
-                        <p>{contact.hours}</p>
-                    </div>
-
-                    <Button
-                        text="Book Appointment"
-                        variant="primary"
-                    />
-
                 </div>
-
-                <div className="map-card">
-
-                    <h3>Clinic Location</h3>
-
-                    <div className="map-placeholder">
-                        Google Map will be added here
-                    </div>
-
-                </div>
-
-            </div>
-
-        </section>
+            </section>
+        </FadeIn>
     );
 }
 

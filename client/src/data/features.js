@@ -1,38 +1,54 @@
 import {
     FaUserMd,
     FaMicroscope,
-    FaHeart,
-    FaAward
+    FaVideo,
+    FaClipboardList,
+    FaShieldAlt,
+    FaHeart
 } from "react-icons/fa";
 
 const features = [
     {
         id: 1,
         icon: FaUserMd,
-        title: "Experienced Dermatologists",
+        title: "Experienced Dermatologist",
         description:
-            "Our experts provide personalized skin and hair treatments."
+            "Led by Dr. Jitesh Kaklotar (MBBS, DDV) with 11+ years of specialized expertise across skin, hair, and laser treatments."
     },
     {
         id: 2,
         icon: FaMicroscope,
-        title: "Advanced Technology",
+        title: "Advanced Laser Technology",
         description:
-            "Modern equipment ensures safe and effective treatments."
+            "We use US-FDA approved laser and aesthetic systems calibrated for safe, gentle, and lasting results."
     },
     {
         id: 3,
-        icon: FaHeart,
-        title: "Patient-Centered Care",
+        icon: FaVideo,
+        title: "In-Clinic Care",
         description:
-            "Every treatment plan is designed specifically for you."
+            "Visit our Kamrej, Surat clinic or schedule guided consultations and track bookings effortlessly online."
     },
     {
         id: 4,
-        icon: FaAward,
-        title: "Trusted by Thousands",
+        icon: FaClipboardList,
+        title: "Personalised Treatments",
         description:
-            "We are committed to delivering excellent patient care."
+            "Every patient is unique — we craft customized regimens tailored to your skin type, concern, and lifestyle."
+    },
+    {
+        id: 5,
+        icon: FaShieldAlt,
+        title: "Safe & Transparent Pricing",
+        description:
+            "Clear procedural guidance, honest medical recommendations, and zero hidden charges at every step."
+    },
+    {
+        id: 6,
+        icon: FaHeart,
+        title: "Follow-Up Care Support",
+        description:
+            "Dedicated post-procedure progress monitoring and supportive follow-ups for sustained, healthy skin."
     }
 ];
 

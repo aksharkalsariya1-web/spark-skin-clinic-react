@@ -9,6 +9,7 @@ const authRoutes = require("./routes/authRoutes");
 const treatmentRoutes = require("./routes/treatmentRoutes");
 const galleryRoutes = require("./routes/galleryRoutes");
 const patientAuthRoutes = require("./routes/patientAuthRoutes");
+const reviewRoutes = require("./routes/reviewRoutes");
 
 const app = express();
 
@@ -30,7 +31,8 @@ app.get("/", (req, res) => {
             "/api/auth",
             "/api/patient",
             "/api/treatments",
-            "/api/gallery"
+            "/api/gallery",
+            "/api/reviews"
         ]
     });
 });
@@ -42,6 +44,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/patient", patientAuthRoutes);
 app.use("/api/treatments", treatmentRoutes);
 app.use("/api/gallery", galleryRoutes);
+app.use("/api/reviews", reviewRoutes);
 
 const PORT = process.env.PORT || 5000;
 

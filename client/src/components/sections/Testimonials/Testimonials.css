@@ -1,87 +1,141 @@
-.testimonials{
-    padding:100px 8%;
-    background:#ffffff;
+.testimonials-section {
+  background: var(--white);
+  padding: 86px 4%;
 }
 
-.testimonials h2{
-    text-align:center;
-    font-size:42px;
-    color:#0F4C81;
-    margin-bottom:20px;
+.testimonials-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  text-align: center;
 }
 
-.testimonials-description{
-    text-align:center;
-    max-width:700px;
-    margin:0 auto 60px;
-    color:#555;
-    font-size:18px;
-    line-height:1.8;
+.testimonials-heading {
+  font-size: clamp(1.9rem, 3vw, 2.4rem);
+  font-weight: 800;
+  color: var(--text-dark);
+  margin: 14px 0 10px;
 }
 
-.testimonial-grid{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:30px;
+.testimonials-description {
+  max-width: 600px;
+  margin: 0 auto 44px;
+  font-size: 15px;
+  color: var(--text-muted);
 }
 
-.testimonial-card{
-    background:#fff;
-    padding:35px;
-    border-radius:20px;
-    box-shadow:0 10px 30px rgba(0,0,0,.08);
-    transition:all .3s ease;
+.testimonial-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
 }
 
-.testimonial-card:hover{
-    transform:translateY(-10px);
-    box-shadow:0 20px 45px rgba(0,0,0,.12);
+.testimonial-card {
+  background: var(--section-alt);
+  border: 1px solid var(--border-plum);
+  border-radius: 20px;
+  padding: 28px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: var(--shadow-subtle);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-.stars{
-    font-size:20px;
-    color:#FFD700;
-    margin-bottom:20px;
+.testimonial-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-card);
 }
 
-.review{
-    color:#555;
-    line-height:1.8;
-    margin-bottom:25px;
-    font-style:italic;
+.testimonial-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
 }
 
-.patient-name{
-    color:#0F4C81;
-    font-weight:700;
-    margin-bottom:5px;
+.testimonial-quote-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  box-shadow: 0 4px 12px rgba(15, 76, 129, 0.08);
 }
 
-.patient-treatment{
-    color:#888;
-    font-size:15px;
+.testimonial-stars {
+  display: inline-flex;
+  gap: 3px;
+  color: #f59e0b;
 }
 
-@media (max-width:992px){
-
-    .testimonial-grid{
-        grid-template-columns:repeat(2,1fr);
-    }
-
+.review {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--text-normal);
+  margin-bottom: 22px;
+  flex: 1;
 }
 
-@media (max-width:768px){
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-plum);
+}
 
-    .testimonials{
-        padding:70px 6%;
-    }
+.author-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
 
-    .testimonials h2{
-        font-size:32px;
-    }
+.author-meta {
+  flex: 1;
+}
 
-    .testimonial-grid{
-        grid-template-columns:1fr;
-    }
+.verified-patient-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  background: var(--emerald-bg);
+  color: var(--emerald-text);
+  border: 1px solid var(--emerald-border);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
 
+.patient-name {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text-dark);
+  margin-bottom: 2px;
+}
+
+.patient-treatment {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+@media (max-width: 920px) {
+  .testimonial-grid {
+    grid-template-columns: 1fr;
+  }
 }

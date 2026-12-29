@@ -1,0 +1,33 @@
+.prefooter-cta-section {
+  background: var(--section-alt);
+  padding: 78px 4%;
+  text-align: center;
+  border-top: 1px solid var(--border-plum);
+}
+
+.prefooter-cta-inner {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.prefooter-cta-inner h2 {
+  font-size: clamp(1.9rem, 3.1vw, 2.5rem);
+  font-weight: 800;
+  color: var(--text-dark);
+  margin: 16px 0 14px;
+  line-height: 1.2;
+}
+
+.prefooter-cta-inner p {
+  font-size: 15.5px;
+  color: var(--text-muted);
+  line-height: 1.7;
+  margin-bottom: 30px;
+}
+
+.prefooter-cta-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}

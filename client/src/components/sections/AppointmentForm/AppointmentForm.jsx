@@ -68,12 +68,17 @@ function AppointmentForm() {
         }
     }, [patientUser]);
 
-    // Handle treatment URL query param
+    // Handle treatment and date URL query params
     useEffect(() => {
         const params = new URLSearchParams(location.search);
         const treatmentParam = params.get("treatment");
-        if (treatmentParam) {
-            setFormData((prev) => ({ ...prev, treatment: treatmentParam }));
+        const dateParam = params.get("date");
+        if (treatmentParam || dateParam) {
+            setFormData((prev) => ({
+                ...prev,
+                ...(treatmentParam ? { treatment: treatmentParam } : {}),
+                ...(dateParam ? { date: dateParam } : {})
+            }));
         }
     }, [location.search]);
 
@@ -298,7 +303,7 @@ function AppointmentForm() {
     if (!patientUser) {
         return (
             <div className="appointment-page-wrapper" style={{ padding: "70px 20px", background: "linear-gradient(135deg, #F8FAFC, #EAF6FF)", minHeight: "85vh", display: "flex", justifyContent: "center", alignItems: "center" }}>
-                <div style={{ maxWidth: "520px", width: "100%", background: "#ffffff", padding: "45px 36px", borderRadius: "20px", boxShadow: "0 15px 45px rgba(15, 76, 129, 0.08)", textAlign: "center", border: "1px solid #E2E8F0" }}>
+                <div style={{ maxWidth: "520px", width: "100%", background: "#ffffff", padding: "45px 36px", borderRadius: "24px", boxShadow: "0 18px 48px rgba(15, 76, 129, 0.1)", textAlign: "center", border: "1px solid rgba(15, 76, 129, 0.12)" }}>
                     <div style={{ width: "68px", height: "68px", margin: "0 auto 16px", background: "#E0F2FE", borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center" }}>
                         <FaLock size={32} color="#0F4C81" />
                     </div>
@@ -408,7 +413,7 @@ function AppointmentForm() {
                             <button
                                 type="submit"
                                 disabled={authLoading}
-                                style={{ width: "100%", background: "#0F4C81", color: "#fff", border: "none", padding: "13px", borderRadius: "8px", fontWeight: "600", fontSize: "15px", cursor: "pointer" }}
+                                style={{ width: "100%", background: "#0F4C81", color: "#fff", border: "none", padding: "14px", borderRadius: "50px", fontWeight: "700", fontSize: "15px", cursor: "pointer" }}
                             >
                                 {authLoading ? "Signing In..." : "Sign In & Continue Booking"}
                             </button>
@@ -481,7 +486,7 @@ function AppointmentForm() {
                             <button
                                 type="submit"
                                 disabled={authLoading}
-                                style={{ width: "100%", background: "#0F4C81", color: "#fff", border: "none", padding: "13px", borderRadius: "8px", fontWeight: "600", fontSize: "15px", cursor: "pointer" }}
+                                style={{ width: "100%", background: "#0F4C81", color: "#fff", border: "none", padding: "14px", borderRadius: "50px", fontWeight: "700", fontSize: "15px", cursor: "pointer" }}
                             >
                                 {authLoading ? "Creating Account..." : "Register & Continue Booking"}
                             </button>
@@ -530,7 +535,7 @@ function AppointmentForm() {
                             <button
                                 type="submit"
                                 disabled={authLoading}
-                                style={{ width: "100%", background: "#0F4C81", color: "#fff", border: "none", padding: "13px", borderRadius: "8px", fontWeight: "600", fontSize: "15px", cursor: "pointer" }}
+                                style={{ width: "100%", background: "#0F4C81", color: "#fff", border: "none", padding: "14px", borderRadius: "50px", fontWeight: "700", fontSize: "15px", cursor: "pointer" }}
                             >
                                 {authLoading ? "Updating..." : "Reset Password"}
                             </button>
@@ -546,7 +551,7 @@ function AppointmentForm() {
     // ─────────────────────────────────────────────────────────────────────────────
     return (
         <div className="appointment-page-wrapper" style={{ padding: "60px 20px", background: "linear-gradient(135deg, #F8FAFC, #EAF6FF)", minHeight: "85vh", display: "flex", justifyContent: "center", alignItems: "center" }}>
-            <div style={{ maxWidth: "700px", width: "100%", background: "#ffffff", padding: "45px 40px", borderRadius: "20px", boxShadow: "0 15px 40px rgba(0, 0, 0, 0.08)", textAlign: "center" }}>
+            <div style={{ maxWidth: "700px", width: "100%", background: "#ffffff", padding: "45px 40px", borderRadius: "24px", boxShadow: "0 18px 48px rgba(15, 76, 129, 0.1)", textAlign: "center", border: "1px solid rgba(15, 76, 129, 0.12)" }}>
                 <h1 style={{ fontSize: "34px", color: "#0F4C81", marginBottom: "8px" }}>Book An Appointment</h1>
                 <p style={{ color: "#666", marginBottom: "20px", fontSize: "15px" }}>Schedule your dermatological consultation with our skin specialist.</p>
 
@@ -694,7 +699,7 @@ function AppointmentForm() {
                 </form>
 
                 <p style={{ marginTop: "25px", fontSize: "14px", color: "#64748B" }}>
-                    Want to see your active bookings? <Link to="/track" style={{ color: "#0F4C81", fontWeight: "600" }}>Go to My Appointments</Link>
+                    Want to see your active bookings? <Link to="/track" style={{ color: "#0F4C81", fontWeight: "700" }}>Go to My Appointments</Link>
                 </p>
             </div>
         </div>

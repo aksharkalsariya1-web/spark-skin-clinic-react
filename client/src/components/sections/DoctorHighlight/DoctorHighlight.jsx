@@ -1,35 +1,43 @@
 import "./DoctorHighlight.css";
 import FadeIn from "../../ui/FadeIn/FadeIn";
 import Button from "../../ui/Button/Button";
-import { useNavigate } from "react-router-dom";
+import doctor from "../../../data/doctor";
+import { useNavigate, useOutletContext } from "react-router-dom";
 
 function DoctorHighlight() {
     const navigate = useNavigate();
+    const outletContext = useOutletContext() || {};
+    const { openConsult } = outletContext;
 
     return (
         <FadeIn>
             <section className="doctor-highlight">
-                <img
-                    src="../images/doctor.jpg"
-                    alt="Doctor"
-                    onError={(e) => {
-                        e.target.onerror = null;
-                        e.target.src = "https://placehold.co/400x500?text=Dermatologist";
-                    }}
-                />
+                <div className="doctor-highlight-img-wrap">
+                    <img
+                        src={doctor.image}
+                        alt={doctor.name}
+                        onError={(e) => {
+                            e.target.onerror = null;
+                            e.target.src =
+                                "https://placehold.co/400x500/EAF6FF/0F4C81?text=Dermatologist";
+                        }}
+                    />
+                </div>
 
-                <div>
-                    <span>MEET OUR EXPERT</span>
-                    <h2>Experienced Dermatology Care</h2>
-                    <p>
-                        Our experienced dermatologist provides personalized treatment plans
-                        using modern technology and evidence-based clinical practices.
-                    </p>
-                    <div style={{ marginTop: "20px" }}>
+                <div className="doctor-highlight-body">
+                    <span className="eyebrow-pill">MEET OUR EXPERT</span>
+                    <h2>
+                        {doctor.name} ({doctor.qualification})
+                    </h2>
+                    <p>{doctor.bio}</p>
+                    <p>{doctor.bioSecondary}</p>
+                    <div style={{ marginTop: "24px" }}>
                         <Button
                             text="Book Consultation"
                             variant="primary"
-                            onClick={() => navigate("/appointment")}
+                            onClick={() =>
+                                openConsult ? openConsult("") : navigate("/appointment")
+                            }
                         />
                     </div>
                 </div>

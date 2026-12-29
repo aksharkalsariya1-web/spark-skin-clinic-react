@@ -52,6 +52,7 @@ function Admin() {
     const [galleryItems, setGalleryItems] = useState([]);
     const [patients, setPatients] = useState([]);
     const [staffList, setStaffList] = useState([]);
+    const [reviews, setReviews] = useState([]);
 
     const [searchQuery, setSearchQuery] = useState("");
     const [patientSearchQuery, setPatientSearchQuery] = useState("");
@@ -67,6 +68,10 @@ function Admin() {
     const [galleryForm, setGalleryForm] = useState({ src: "", alt: "", location: "", description: "", category: "Clinic" });
     const [showGalleryForm, setShowGalleryForm] = useState(false);
 
+    // Review form state (Admin only)
+    const [reviewForm, setReviewForm] = useState({ name: "", treatment: "", review: "", rating: 5 });
+    const [showReviewForm, setShowReviewForm] = useState(false);
+
     useEffect(() => {
         if (user) {
             fetchAppointments();
@@ -75,6 +80,7 @@ function Admin() {
             fetchGallery();
             fetchPatients();
             fetchStaff();
+            fetchReviews();
         }
     }, [user]);
 
@@ -108,6 +114,52 @@ function Admin() {
             const data = await res.json();
             if (data.success) setGalleryItems(data.gallery || []);
         } catch (err) { console.error(err); }
+    };
+
+    const fetchReviews = async () => {
+        try {
+            const res = await fetch("http://localhost:5000/api/reviews");
+            const data = await res.json();
+            if (data.success) setReviews(data.reviews || []);
+        } catch (err) { console.error(err); }
+    };
+
+    const handleReviewSubmit = async (e) => {
+        e.preventDefault();
+        try {
+            const res = await fetch("http://localhost:5000/api/reviews", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(reviewForm)
+            });
+            const data = await res.json();
+            if (!res.ok || !data.success) {
+                throw new Error(data.message || "Failed to add review");
+            }
+            setReviews((prev) => [data.review, ...prev]);
+            setReviewForm({ name: "", treatment: "", review: "", rating: 5 });
+            setShowReviewForm(false);
+            setNotification("✅ Patient review added and published to the homepage!");
+        } catch (err) {
+            setNotification(`❌ ${err.message}`);
+        }
+    };
+
+    const handleDeleteReview = async (id) => {
+        if (!window.confirm("Delete this patient review?")) return;
+        try {
+            const res = await fetch(`http://localhost:5000/api/reviews/${id}`, {
+                method: "DELETE"
+            });
+            const data = await res.json();
+            if (!res.ok || !data.success) {
+                throw new Error(data.message || "Failed to delete review");
+            }
+            setReviews((prev) => prev.filter((r) => r._id !== id));
+            setNotification("🗑️ Review deleted.");
+        } catch (err) {
+            setNotification(`❌ ${err.message}`);
+        }
     };
 
     const fetchPatients = async () => {
@@ -621,10 +673,6 @@ function Admin() {
                         <div className="kpi-icon" style={{ background: "#E0F2FE", color: "#0F4C81" }}><FaUsers /></div>
                         <div><h4>Patients</h4><h2>{patients.length} {blockedPatientsCount > 0 && <small style={{ fontSize: "12px", color: "#DC2626" }}>({blockedPatientsCount} blocked)</small>}</h2></div>
                     </div>
-                    <div className="kpi-card purple">
-                        <div className="kpi-icon"><FaEnvelopeOpenText /></div>
-                        <div><h4>Inquiries</h4><h2>{messages.length}</h2></div>
-                    </div>
                 </div>
 
                 {/* Navigation Tabs */}
@@ -635,14 +683,14 @@ function Admin() {
                     <button className={activeTab === "patients" ? "tab-active" : ""} onClick={() => setActiveTab("patients")}>
                         <FaUsers /> Patients ({patients.length})
                     </button>
-                    <button className={activeTab === "messages" ? "tab-active" : ""} onClick={() => setActiveTab("messages")}>
-                        <FaComments /> Inquiries ({messages.length})
-                    </button>
                     <button className={activeTab === "treatments" ? "tab-active" : ""} onClick={() => setActiveTab("treatments")}>
                         <FaPills /> Treatments ({treatments.length})
                     </button>
                     <button className={activeTab === "gallery" ? "tab-active" : ""} onClick={() => setActiveTab("gallery")}>
                         <FaImages /> Gallery ({galleryItems.length})
+                    </button>
+                    <button className={activeTab === "reviews" ? "tab-active" : ""} onClick={() => setActiveTab("reviews")}>
+                        <FaComments /> Reviews ({reviews.length})
                     </button>
                     <button className={activeTab === "staff" ? "tab-active" : ""} onClick={() => setActiveTab("staff")}>
                         <FaUserShield /> Staff Admins ({staffList.length})
@@ -844,31 +892,114 @@ function Admin() {
                     </div>
                 )}
 
-                {/* ---- MESSAGES TAB ---- */}
-                {activeTab === "messages" && (
+                {/* ---- REVIEWS TAB (ADMIN ONLY) ---- */}
+                {activeTab === "reviews" && (
                     <div className="admin-panel-card">
-                        <div className="panel-toolbar"><h3>Patient Contact Inquiries</h3></div>
+                        <div className="panel-toolbar">
+                            <h3>Manage Patient Reviews</h3>
+                            <button
+                                className="btn-add-new"
+                                onClick={() => {
+                                    setShowReviewForm(!showReviewForm);
+                                    setReviewForm({ name: "", treatment: "", review: "", rating: 5 });
+                                }}
+                            >
+                                {showReviewForm ? <><FaTimes /> Cancel</> : <><FaPlus /> Add Review</>}
+                            </button>
+                        </div>
+
+                        {showReviewForm && (
+                            <form className="admin-inline-form" onSubmit={handleReviewSubmit}>
+                                <h4>➕ Add Patient Review</h4>
+                                <div className="form-grid-2">
+                                    <div className="form-field">
+                                        <label>Patient Name *</label>
+                                        <input
+                                            type="text"
+                                            placeholder="e.g. Priya Sharma"
+                                            value={reviewForm.name}
+                                            onChange={(e) => setReviewForm({ ...reviewForm, name: e.target.value })}
+                                            required
+                                        />
+                                    </div>
+                                    <div className="form-field">
+                                        <label>Treatment *</label>
+                                        <input
+                                            type="text"
+                                            placeholder="e.g. Acne Treatment"
+                                            value={reviewForm.treatment}
+                                            onChange={(e) => setReviewForm({ ...reviewForm, treatment: e.target.value })}
+                                            required
+                                        />
+                                    </div>
+                                    <div className="form-field">
+                                        <label>Rating</label>
+                                        <select
+                                            value={reviewForm.rating}
+                                            onChange={(e) => setReviewForm({ ...reviewForm, rating: Number(e.target.value) })}
+                                        >
+                                            <option value={5}>5 Stars</option>
+                                            <option value={4}>4 Stars</option>
+                                            <option value={3}>3 Stars</option>
+                                            <option value={2}>2 Stars</option>
+                                            <option value={1}>1 Star</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div className="form-field">
+                                    <label>Review Message *</label>
+                                    <textarea
+                                        rows="3"
+                                        placeholder="Write the patient's review..."
+                                        value={reviewForm.review}
+                                        onChange={(e) => setReviewForm({ ...reviewForm, review: e.target.value })}
+                                        required
+                                    />
+                                </div>
+                                <button type="submit" className="btn-form-submit">
+                                    Publish Review to Homepage
+                                </button>
+                            </form>
+                        )}
+
                         <div className="table-responsive">
                             <table className="admin-table">
                                 <thead>
-                                    <tr><th>Date</th><th>Name</th><th>Email & Phone</th><th>Message</th><th>Del</th></tr>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Patient</th>
+                                        <th>Treatment</th>
+                                        <th>Rating</th>
+                                        <th>Review</th>
+                                        <th>Del</th>
+                                    </tr>
                                 </thead>
                                 <tbody>
-                                    {messages.length > 0 ? messages.map((msg) => (
-                                        <tr key={msg._id}>
-                                            <td>{new Date(msg.createdAt).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}</td>
-                                            <td><strong>{msg.name}</strong></td>
-                                            <td>
-                                                <div>{msg.email}</div>
-                                                <small style={{ color: "#64748B" }}>{msg.phone || "N/A"}</small>
+                                    {reviews.length > 0 ? reviews.map((r, i) => (
+                                        <tr key={r._id}>
+                                            <td>{i + 1}</td>
+                                            <td><strong>{r.name}</strong></td>
+                                            <td><span className="category-badge">{r.treatment}</span></td>
+                                            <td>{"★".repeat(r.rating || 5)}</td>
+                                            <td style={{ maxWidth: "340px", fontSize: "13.5px", color: "#475569" }}>
+                                                "{r.review}"
                                             </td>
-                                            <td style={{ maxWidth: "350px", whiteSpace: "normal" }}>{msg.message}</td>
                                             <td>
-                                                <button className="btn-action-delete" onClick={() => handleDeleteMessage(msg._id)}><FaTrashAlt /></button>
+                                                <button
+                                                    className="btn-action-delete"
+                                                    onClick={() => handleDeleteReview(r._id)}
+                                                    title="Delete Review"
+                                                >
+                                                    <FaTrashAlt />
+                                                </button>
                                             </td>
                                         </tr>
                                     )) : (
-                                        <tr><td colSpan="5" style={{ textAlign: "center", padding: "40px 0", color: "#64748B" }}>No inquiries received yet.</td></tr>
+                                        <tr>
+                                            <td colSpan="6" style={{ textAlign: "center", padding: "40px 0", color: "#64748B" }}>
+                                                No patient reviews added yet.
+                                            </td>
+                                        </tr>
                                     )}
                                 </tbody>
                             </table>
@@ -893,14 +1024,6 @@ function Admin() {
                                     <div className="form-field">
                                         <label>Treatment Title *</label>
                                         <input type="text" placeholder="e.g. Acne Treatment" value={treatmentForm.title} onChange={(e) => setTreatmentForm({ ...treatmentForm, title: e.target.value })} required />
-                                    </div>
-                                    <div className="form-field">
-                                        <label>Duration *</label>
-                                        <input type="text" placeholder="e.g. 45 mins" value={treatmentForm.duration} onChange={(e) => setTreatmentForm({ ...treatmentForm, duration: e.target.value })} required />
-                                    </div>
-                                    <div className="form-field">
-                                        <label>Price (Optional)</label>
-                                        <input type="text" placeholder="e.g. ₹2,000" value={treatmentForm.price} onChange={(e) => setTreatmentForm({ ...treatmentForm, price: e.target.value })} />
                                     </div>
                                     <div className="form-field">
                                         <label>Category</label>
@@ -933,7 +1056,7 @@ function Admin() {
                         <div className="table-responsive">
                             <table className="admin-table">
                                 <thead>
-                                    <tr><th>#</th><th>Title</th><th>Category</th><th>Duration</th><th>Price</th><th>Description</th><th>Edit</th><th>Del</th></tr>
+                                    <tr><th>#</th><th>Title</th><th>Category</th><th>Description</th><th>Edit</th><th>Del</th></tr>
                                 </thead>
                                 <tbody>
                                     {treatments.length > 0 ? treatments.map((t, i) => (
@@ -941,8 +1064,6 @@ function Admin() {
                                             <td>{i + 1}</td>
                                             <td><strong>{t.title}</strong><br /><small style={{ color: "#94A3B8" }}>{t.iconName}</small></td>
                                             <td><span className="category-badge">{t.category}</span></td>
-                                            <td>{t.duration}</td>
-                                            <td>{t.price || <em style={{ color: "#94A3B8" }}>—</em>}</td>
                                             <td style={{ maxWidth: "240px", fontSize: "13px", color: "#475569" }}>{t.description}</td>
                                             <td>
                                                 <button className="btn-action-edit" onClick={() => handleEditTreatment(t)} title="Edit"><FaEdit /></button>
@@ -952,7 +1073,7 @@ function Admin() {
                                             </td>
                                         </tr>
                                     )) : (
-                                        <tr><td colSpan="8" style={{ textAlign: "center", padding: "40px 0", color: "#64748B" }}>No treatments found.</td></tr>
+                                        <tr><td colSpan="6" style={{ textAlign: "center", padding: "40px 0", color: "#64748B" }}>No treatments found.</td></tr>
                                     )}
                                 </tbody>
                             </table>
