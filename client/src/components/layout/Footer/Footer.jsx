@@ -59,7 +59,7 @@ function Footer() {
                     </div>
 
                     <p className="footer-branches">
-                        Kamrej, Surat &nbsp; Mon–Sat 9:30 AM – 9:30 PM
+                        Kamrej, Surat &nbsp; Mon–Sat 10:00 AM – 7:30 PM
                     </p>
                 </div>
 

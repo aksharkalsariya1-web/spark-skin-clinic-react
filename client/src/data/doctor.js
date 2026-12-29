@@ -12,7 +12,7 @@ const doctor = {
     phone: "+91 98798 75868",
     altPhone: "+91 98798 75868",
     email: "info@sparkskinclinic.com",
-    hoursWeekdays: "9:30 AM – 9:30 PM",
+    hoursWeekdays: "10:00 AM – 7:30 PM",
     hoursSunday: "closed",
     description:
         "Providing personalized dermatology treatments with advanced technology and patient-first care.",

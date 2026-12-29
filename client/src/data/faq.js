@@ -33,7 +33,7 @@ const faqs = [
         id: "06",
         question: "Where is Spark Skin Clinic located and what are the clinic timings?",
         answer:
-            "Our clinic is located near Main Highway, Kamrej, Surat, Gujarat (394185). We are open Monday to Saturday from 10:00 AM to 8:00 PM, and Sunday from 10:00 AM to 2:00 PM."
+            "Our clinic is located near Main Highway, Kamrej, Surat, Gujarat (394185). We are open Monday to Saturday from 10:00 AM to 7:30 PM."
     }
 ];
 
