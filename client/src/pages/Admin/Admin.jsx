@@ -85,7 +85,7 @@ function Admin() {
 
     const fetchAppointments = async () => {
         try {
-            const res = await fetch("http://localhost:5000/api/appointments");
+            const res = await fetch(`${process.env.REACT_APP_API_URL}/api/appointments`);
             const data = await res.json();
             if (data.success) setAppointments(data.appointments || []);
         } catch (err) { console.error(err); }
@@ -93,7 +93,7 @@ function Admin() {
 
     const fetchMessages = async () => {
         try {
-            const res = await fetch("http://localhost:5000/api/messages");
+            const res = await fetch(`${process.env.REACT_APP_API_URL}/api/messages`);
             const data = await res.json();
             if (data.success) setMessages(data.messages || []);
         } catch (err) { console.error(err); }
@@ -101,7 +101,7 @@ function Admin() {
 
     const fetchTreatments = async () => {
         try {
-            const res = await fetch("http://localhost:5000/api/treatments/all");
+            const res = await fetch(`${process.env.REACT_APP_API_URL}/api/treatments/all`);
             const data = await res.json();
             if (data.success) setTreatments(data.treatments || []);
         } catch (err) { console.error(err); }
@@ -109,7 +109,7 @@ function Admin() {
 
     const fetchGallery = async () => {
         try {
-            const res = await fetch("http://localhost:5000/api/gallery");
+            const res = await fetch(`${process.env.REACT_APP_API_URL}/api/gallery`);
             const data = await res.json();
             if (data.success) setGalleryItems(data.gallery || []);
         } catch (err) { console.error(err); }
@@ -117,7 +117,7 @@ function Admin() {
 
     const fetchReviews = async () => {
         try {
-            const res = await fetch("http://localhost:5000/api/reviews");
+            const res = await fetch(`${process.env.REACT_APP_API_URL}/api/reviews`);
             const data = await res.json();
             if (data.success) setReviews(data.reviews || []);
         } catch (err) { console.error(err); }
@@ -126,7 +126,7 @@ function Admin() {
     const handleReviewSubmit = async (e) => {
         e.preventDefault();
         try {
-            const res = await fetch("http://localhost:5000/api/reviews", {
+            const res = await fetch(`${process.env.REACT_APP_API_URL}/api/reviews`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(reviewForm)
@@ -147,7 +147,7 @@ function Admin() {
     const handleDeleteReview = async (id) => {
         if (!window.confirm("Delete this patient review?")) return;
         try {
-            const res = await fetch(`http://localhost:5000/api/reviews/${id}`, {
+            const res = await fetch(`${process.env.REACT_APP_API_URL}/api/reviews/${id}`, {
                 method: "DELETE"
             });
             const data = await res.json();
@@ -163,7 +163,7 @@ function Admin() {
 
     const fetchPatients = async () => {
         try {
-            const res = await fetch("http://localhost:5000/api/patient/all");
+            const res = await fetch(`${process.env.REACT_APP_API_URL}/api/patient/all`);
             const data = await res.json();
             if (data.success) setPatients(data.patients || []);
         } catch (err) { console.error(err); }
@@ -171,7 +171,7 @@ function Admin() {
 
     const fetchStaff = async () => {
         try {
-            const res = await fetch("http://localhost:5000/api/auth/staff");
+            const res = await fetch(`${process.env.REACT_APP_API_URL}/api/auth/staff`);
             const data = await res.json();
             if (data.success) setStaffList(data.staff || []);
         } catch (err) { console.error(err); }
@@ -182,7 +182,7 @@ function Admin() {
         setLoginError("");
         setLoginLoading(true);
         try {
-            const res = await fetch("http://localhost:5000/api/auth/login", {
+            const res = await fetch(`${process.env.REACT_APP_API_URL}/api/auth/login`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(loginData)
@@ -211,7 +211,7 @@ function Admin() {
         }
         setLoginLoading(true);
         try {
-            const res = await fetch("http://localhost:5000/api/auth/register", {
+            const res = await fetch(`${process.env.REACT_APP_API_URL}/api/auth/register`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
@@ -245,7 +245,7 @@ function Admin() {
         }
         setLoginLoading(true);
         try {
-            const res = await fetch("http://localhost:5000/api/auth/reset-password", {
+            const res = await fetch(`${process.env.REACT_APP_API_URL}/api/auth/reset-password`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ email: resetData.email, newPassword: resetData.newPassword })
@@ -275,7 +275,7 @@ function Admin() {
     // ---- Appointment Handlers ----
     const handleStatusChange = async (id, newStatus) => {
         try {
-            const res = await fetch(`http://localhost:5000/api/appointments/${id}/status`, {
+            const res = await fetch(`${process.env.REACT_APP_API_URL}/api/appointments/${id}/status`, {
                 method: "PUT",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ status: newStatus })
@@ -291,7 +291,7 @@ function Admin() {
     const handleDeleteAppointment = async (id) => {
         if (!window.confirm("Delete this appointment record?")) return;
         try {
-            const res = await fetch(`http://localhost:5000/api/appointments/${id}`, { method: "DELETE" });
+            const res = await fetch(`${process.env.REACT_APP_API_URL}/api/appointments/${id}`, { method: "DELETE" });
             const data = await res.json();
             if (data.success) {
                 setAppointments((prev) => prev.filter((app) => app._id !== id));
@@ -304,8 +304,8 @@ function Admin() {
     const handleTreatmentSubmit = async (e) => {
         e.preventDefault();
         const url = editingTreatment
-            ? `http://localhost:5000/api/treatments/${editingTreatment._id}`
-            : "http://localhost:5000/api/treatments";
+            ? `${process.env.REACT_APP_API_URL}/api/treatments/${editingTreatment._id}`
+            : `${process.env.REACT_APP_API_URL}/api/treatments`;
         const method = editingTreatment ? "PUT" : "POST";
 
         try {
@@ -344,7 +344,7 @@ function Admin() {
     const handleDeleteTreatment = async (id) => {
         if (!window.confirm("Delete this treatment?")) return;
         try {
-            const res = await fetch(`http://localhost:5000/api/treatments/${id}`, { method: "DELETE" });
+            const res = await fetch(`${process.env.REACT_APP_API_URL}/api/treatments/${id}`, { method: "DELETE" });
             const data = await res.json();
             if (data.success) {
                 setTreatments((prev) => prev.filter((t) => t._id !== id));
@@ -357,7 +357,7 @@ function Admin() {
     const handleGallerySubmit = async (e) => {
         e.preventDefault();
         try {
-            const res = await fetch("http://localhost:5000/api/gallery", {
+            const res = await fetch(`${process.env.REACT_APP_API_URL}/api/gallery`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(galleryForm)
@@ -377,7 +377,7 @@ function Admin() {
     const handleDeleteGalleryItem = async (id) => {
         if (!window.confirm("Remove this photo from gallery?")) return;
         try {
-            const res = await fetch(`http://localhost:5000/api/gallery/${id}`, { method: "DELETE" });
+            const res = await fetch(`${process.env.REACT_APP_API_URL}/api/gallery/${id}`, { method: "DELETE" });
             const data = await res.json();
             if (data.success) {
                 setGalleryItems((prev) => prev.filter((g) => g._id !== id));
@@ -392,7 +392,7 @@ function Admin() {
         if (!window.confirm(`Are you sure you want to ${actionText} patient "${patient.name}"?`)) return;
 
         try {
-            const res = await fetch(`http://localhost:5000/api/patient/${patient._id}/toggle-block`, {
+            const res = await fetch(`${process.env.REACT_APP_API_URL}/api/patient/${patient._id}/toggle-block`, {
                 method: "PUT"
             });
             const data = await res.json();
@@ -415,7 +415,7 @@ function Admin() {
         if (!window.confirm(`Permanently delete account for "${name}"? This action cannot be undone.`)) return;
 
         try {
-            const res = await fetch(`http://localhost:5000/api/patient/${id}`, {
+            const res = await fetch(`${process.env.REACT_APP_API_URL}/api/patient/${id}`, {
                 method: "DELETE"
             });
             const data = await res.json();
@@ -434,7 +434,7 @@ function Admin() {
     // ---- Staff Admin Handlers ----
     const handleApproveAdmin = async (id, name) => {
         try {
-            const res = await fetch(`http://localhost:5000/api/auth/staff/${id}/approve`, {
+            const res = await fetch(`${process.env.REACT_APP_API_URL}/api/auth/staff/${id}/approve`, {
                 method: "PUT"
             });
             const data = await res.json();
@@ -452,7 +452,7 @@ function Admin() {
     const handleRevokeAdmin = async (id, name) => {
         if (!window.confirm(`Revoke administrator access for "${name}"?`)) return;
         try {
-            const res = await fetch(`http://localhost:5000/api/auth/staff/${id}/revoke`, {
+            const res = await fetch(`${process.env.REACT_APP_API_URL}/api/auth/staff/${id}/revoke`, {
                 method: "PUT"
             });
             const data = await res.json();
@@ -470,7 +470,7 @@ function Admin() {
     const handleDeleteAdmin = async (id, name) => {
         if (!window.confirm(`Permanently delete admin account for "${name}"? This action cannot be undone.`)) return;
         try {
-            const res = await fetch(`http://localhost:5000/api/auth/staff/${id}`, {
+            const res = await fetch(`${process.env.REACT_APP_API_URL}/api/auth/staff/${id}`, {
                 method: "DELETE"
             });
             const data = await res.json();

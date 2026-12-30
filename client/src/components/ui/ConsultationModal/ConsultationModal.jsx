@@ -175,7 +175,7 @@ function ConsultationModal({ isOpen, onClose, initialTreatment = "" }) {
         setFeedback({ type: "", text: "", refId: "" });
 
         try {
-            const response = await fetch("http://localhost:5000/api/appointments", {
+            const response = await fetch(`${process.env.REACT_APP_API_URL}/api/appointments`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({

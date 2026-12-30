@@ -97,7 +97,7 @@ function AppointmentForm() {
         setAuthLoading(true);
 
         try {
-            const res = await fetch("http://localhost:5000/api/patient/login", {
+            const res = await fetch(`${process.env.REACT_APP_API_URL}/api/patient/login`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(loginData)
@@ -143,7 +143,7 @@ function AppointmentForm() {
         setAuthLoading(true);
 
         try {
-            const res = await fetch("http://localhost:5000/api/patient/register", {
+            const res = await fetch(`${process.env.REACT_APP_API_URL}/api/patient/register`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
@@ -194,7 +194,7 @@ function AppointmentForm() {
         setAuthLoading(true);
 
         try {
-            const res = await fetch("http://localhost:5000/api/patient/reset-password", {
+            const res = await fetch(`${process.env.REACT_APP_API_URL}/api/patient/reset-password`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
@@ -252,7 +252,7 @@ function AppointmentForm() {
         setBookingSuccess(false);
 
         try {
-            const response = await fetch("http://localhost:5000/api/appointments", {
+            const response = await fetch(`${process.env.REACT_APP_API_URL}/api/appointments`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"

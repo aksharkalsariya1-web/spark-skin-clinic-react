@@ -8,7 +8,7 @@ function Testimonials() {
     const [reviews, setReviews] = useState(staticTestimonials);
 
     useEffect(() => {
-        fetch("http://localhost:5000/api/reviews")
+        fetch(`${process.env.REACT_APP_API_URL}/api/reviews`)
             .then((r) => r.json())
             .then((data) => {
                 if (data.success && Array.isArray(data.reviews) && data.reviews.length > 0) {

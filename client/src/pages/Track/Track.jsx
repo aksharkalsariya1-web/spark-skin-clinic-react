@@ -63,7 +63,7 @@ function Track() {
                 ? `userId=${currentPatient.id}&email=${encodeURIComponent(currentPatient.email)}`
                 : `email=${encodeURIComponent(currentPatient.email)}`;
 
-            const res = await fetch(`http://localhost:5000/api/patient/my-appointments?${queryParam}`);
+            const res = await fetch(`${process.env.REACT_APP_API_URL}/api/patient/my-appointments?${queryParam}`);
             const data = await res.json();
 
             if (data.success) {
@@ -92,7 +92,7 @@ function Track() {
         setAuthLoading(true);
 
         try {
-            const res = await fetch("http://localhost:5000/api/patient/login", {
+            const res = await fetch(`${process.env.REACT_APP_API_URL}/api/patient/login`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(loginData)
@@ -133,7 +133,7 @@ function Track() {
         setAuthLoading(true);
 
         try {
-            const res = await fetch("http://localhost:5000/api/patient/register", {
+            const res = await fetch(`${process.env.REACT_APP_API_URL}/api/patient/register`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({
@@ -180,7 +180,7 @@ function Track() {
         setAuthLoading(true);
 
         try {
-            const res = await fetch("http://localhost:5000/api/patient/reset-password", {
+            const res = await fetch(`${process.env.REACT_APP_API_URL}/api/patient/reset-password`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({

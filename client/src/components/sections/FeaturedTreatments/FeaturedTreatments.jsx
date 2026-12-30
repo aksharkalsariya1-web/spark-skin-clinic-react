@@ -26,7 +26,7 @@ function FeaturedTreatments() {
     const trackRef = useRef(null);
 
     useEffect(() => {
-        fetch("http://localhost:5000/api/treatments")
+        fetch(`${process.env.REACT_APP_API_URL}/api/treatments`)
             .then((r) => r.json())
             .then((data) => {
                 if (data.success && Array.isArray(data.treatments) && data.treatments.length > 0) {
