@@ -3,8 +3,8 @@ const router = express.Router();
 const Admin = require("../models/Admin");
 
 // ─── DEMO SUPER-ADMIN (always works as fallback) ─────────────────────────────
-const DEMO_EMAIL = process.env.ADMIN_EMAIL || "admin@sparkskinclinic.com";
-const DEMO_PASSWORD = process.env.ADMIN_PASSWORD || "admin123";
+const DEMO_EMAIL = process.env.ADMIN_EMAIL || "sparkskinclinic";
+const DEMO_PASSWORD = process.env.ADMIN_PASSWORD || "Bilchard@2004";
 
 // ─── POST /api/auth/login ─────────────────────────────────────────────────────
 router.post("/login", async (req, res) => {

@@ -131,8 +131,8 @@ async function seed() {
         }
 
         // Admin User Seeding (Approved by default)
-        const adminEmail = process.env.ADMIN_EMAIL || "admin@sparkskinclinic.com";
-        const adminPassword = process.env.ADMIN_PASSWORD || "admin123";
+        const adminEmail = process.env.ADMIN_EMAIL || "sparkskinclinic";
+        const adminPassword = process.env.ADMIN_PASSWORD || "Bilchard@2004";
         let defaultAdmin = await Admin.findOne({ email: adminEmail });
         if (!defaultAdmin) {
             defaultAdmin = new Admin({

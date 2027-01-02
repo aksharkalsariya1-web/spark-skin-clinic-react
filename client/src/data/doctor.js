@@ -8,10 +8,10 @@ const doctor = {
     specialization: "Skin, Hair & Laser Treatments",
     speciality: "Skin, Hair & Laser Treatments",
     clinic: "Spark Skin Clinic, Kamrej, Surat",
-    address: "Near Main Highway, Kamrej, Surat, Gujarat - 394185",
+    address: "49-52, 2nd Floor, Golden Plaza Complex, Canal Rd, Kamrej Char Rasta, Kamrej, Surat, Gujarat 394185",
     phone: "+91 98798 75868",
     altPhone: "+91 98798 75868",
-    email: "info@sparkskinclinic.com",
+    email: "sparkskinclinicsurat@gmail.com",
     hoursWeekdays: "Mon, Tue, Thu–Sat: 10:00 AM – 7:30 PM",
     hoursSunday: "Closed",
     description:

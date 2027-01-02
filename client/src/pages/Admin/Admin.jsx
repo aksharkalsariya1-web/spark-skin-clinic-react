@@ -546,7 +546,7 @@ function Admin() {
                                 <form onSubmit={handleLogin}>
                                     <div className="form-field">
                                         <label>Email / Username</label>
-                                        <input type="text" placeholder="admin@sparkskinclinic.com" value={loginData.username} onChange={(e) => setLoginData({ ...loginData, username: e.target.value })} required />
+                                        <input type="text" placeholder="Email or Username" value={loginData.username} onChange={(e) => setLoginData({ ...loginData, username: e.target.value })} required />
                                     </div>
                                     <div className="form-field">
                                         <label>Password</label>
@@ -1240,7 +1240,7 @@ function Admin() {
                                     </thead>
                                     <tbody>
                                         {staffList.filter((s) => s.isApproved).map((aAdm, idx) => {
-                                            const isRoot = aAdm.email === "admin@sparkskinclinic.com" || aAdm.username === "admin";
+                                            const isRoot = aAdm.email === "sparkskinclinic" || aAdm.username === "sparkskinclinic";
                                             return (
                                                 <tr key={aAdm._id}>
                                                     <td>{idx + 1}</td>
