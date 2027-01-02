@@ -19,7 +19,7 @@ const doctor = {
     bio: "Dr. Jitesh Kaklotar is a trusted dermatologist in Kamrej, Surat with over 11 years of clinical experience treating acne, pigmentation, hair loss, allergies, and complex dermatological conditions.",
     bioSecondary:
         "Combining evidence-based clinical protocols with US-FDA approved laser and aesthetic technologies, he creates safe, transparent treatment roadmaps tailored to every patient.",
-    image: "/images/doctor.jpg"
+    image: "/images/doctor.PNG"
 };
 
 export default doctor;
